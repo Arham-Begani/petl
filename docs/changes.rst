@@ -1,14 +1,76 @@
 Changes
 =======
 
+.. note::
+    Please don't add your changes into this document because it becomes a hotspot for merge conflicts.
+    All changes will be inserted before the release, using the title of the pull request merged since the last version.
+
+Version 1.8.1
+-------------
+
+* Accept a field index in ``unpackdict()``, including negative indexes
+  counting from the end of the header. Indexes select the requested position
+  even when field names repeat; out-of-range indexes raise ``ArgumentError``.
+  By :user:`SanketCSakhare`, :issue:`869`.
+  
+* Pad missing values in short rows when ``mergesort()`` selects a subset of the source fields.
+  By :user:`Aschenbath`, :issue:`862`.
+
+* Use the same mixed-type ordering as ``sort()`` when ``mergesort()`` has no explicit key.
+  By :user:`Aschenbath`, :issue:`861`.
+
+* Cache one-shot dictionary iterators, including ``map`` and list iterators, in ``fromdicts()``.
+  Rows containing unpicklable values are retained in memory; other rows use the file cache.
+  By :user:`Aschenbath`.
+
+* Prevent interleaved reads of cached tables from adding duplicate rows to the cache.
+  By :user:`Aschenbath`, :issue:`859`.
+
+* Retain one-shot header iterators in ``cat()``, ``mergesort()`` and ``extendheader()`` across repeated reads.
+  By :user:`Aschenbath`, :issue:`858`.
+
+* Accept a single positional field name in ``pushheader()``.
+  By :user:`Aschenbath`, :issue:`857`.
+
+* Preserve UTC offsets parsed with ``%z`` in ``timeparser()``.
+  By :user:`Aschenbath`, :issue:`856`.
+
+* Resolve negative ``convert()`` field indexes against the header and reject indexes outside its bounds.
+  By :user:`Aschenbath`, :issue:`855`.
+
+* Keep numeric header labels aligned with their data columns in ``sortheader()``.
+  By :user:`Aschenbath`, :issue:`854`.
+
+* Resolve negative field indexes in ``clampvalues()`` against the header,
+  so surplus values in longer rows do not change the selected field.
+  By :user:`Kulraj69`, :issue:`843`.
+  
+* Retain an explicitly supplied empty or zero-valued count field name in ``distinct()``.
+  ``count=False`` now creates a field named ``False``; use ``count=None`` to omit counts.
+  By :user:`Aschenbath`, :issue:`853`.
+
+* Preserve every left row in ``antijoin()`` when the right table is empty,
+  including an initial group whose key is ``None``.
+  By :user:`peterolkhov`, :issue:`810`.
+
 Version 1.8.0
 -------------
 
+* Pad short rows before ``filldown()`` so missing cells can inherit prior
+  values without raising ``IndexError``.
+  By :user:`Kulraj69`, :issue:`840`.
+  
+* Keep header, row-length and assertion-constraint checks active in
+  ``validate()`` when Python is run with ``-O`` or ``-OO``.
+  By :user:`fbirds5230`, :issue:`839`.
+
 * Add ``petl.config.temp_dir`` to set the directory for on-disk sorts and
-  generator-backed ``fromdicts()`` caches. :issue:`389`.
+  generator-backed ``fromdicts()`` caches. :issue:`838`.
+  By :user:`Arham-Begani`, :issue:`838`.
 
 * Keep added column values aligned with their header when input rows are short
   or long in ``addcolumn()``.
+  By :user:`wiink`, :issue:`833`.
 
 * Drop support for Python 2.7. The minimum supported version is Python 3.6.
   Bugfixes for Python 2.7 users continue on the ``1.7.x`` maintenance branch.
@@ -31,9 +93,6 @@ Version 1.8.0
 * Return an empty table from ``transpose()`` when the table has no header,
   instead of failing with ``RuntimeError: generator raised StopIteration``.
   By :user:`LuisFigueroaG`, :issue:`837`.
-
-* Restore the IncPy, PyF and SAS Clinical Data Integration references in
-  :doc:`related_work`. :issue:`616`.
 
 Version 1.7.33
 --------------
@@ -94,22 +153,22 @@ Version 1.7.32
   By :user:`anishpentyala`, :issue:`811`.
 
 * Preserve explicit iterator headers across repeated passes in ``fromtext()``.
-  By :user:`IlyaKhalafi`.
+  By :user:`IlyaKhalafi`, :issue:`809`.
 
 * Use PETL's mixed-type ordering for variable names discovered by
   ``recast()``, allowing tables with mixed-type headers to be melted and
   recast without a comparison error.
-  By :user:`wynneyin`.
+  By :user:`wynneyin`, :issue:`807`.
 
 * Compare custom missing values by equality in ``coalesce()`` so equal but
   distinct values fall back to the next field or the configured default.
   Preserve identity-based markers and array-valued cells whose comparisons
   have no scalar truth value.
-  By :user:`wynneyin`.
+  By :user:`wynneyin`, :issue:`806`.
 
 * Fill every column by position when ``filldown()`` has no explicit field
   selectors, including columns with integer or mixed-type headers.
-  By :user:`wynneyin`.
+  By :user:`wynneyin`, :issue:`805`.
 
 * Treat a missing (``None``) value as missing data in ``split()`` and as an
   empty sequence in ``unpack()``, filling the new fields with missing values
