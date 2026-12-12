@@ -3,7 +3,7 @@ from threading import Barrier
 
 import pytest
 
-from petl.errors import ArgumentError
+from petl.errors import ArgumentError, FieldSelectionError
 from petl.test.helpers import eq_, ieq
 from petl.transform.basics import TransformError
 from petl.transform.regex import capture, search, searchcomplement, split, splitdown
@@ -338,6 +338,14 @@ def test_search_unicode():
               ('Արամ Խաչատրյան', 1))
     ieq(expect, actual)
     ieq(expect, actual)
+
+
+@pytest.mark.parametrize('operation', [search, searchcomplement])
+@pytest.mark.parametrize('field', [-3, ('name', -3)])
+def test_search_rejects_negative_field_outside_header(operation, field):
+    table = [('name', 'city'), ('Ada', 'London')]
+    with pytest.raises(FieldSelectionError):
+        list(operation(table, field, 'London'))
 
 
 def test_search_short_rows():
